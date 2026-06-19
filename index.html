@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Champions: Unbound Companion App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="star-line"><span></span><strong>✦</strong><span></span></div>
+      <h1>Champions: Unbound</h1>
+      <p>Companion App</p>
+    </section>
+
+    <section class="profile-bar">
+      <label for="championSelect">Champion Profile</label>
+      <select id="championSelect" onchange="loadChampionProfile()">
+        <option value="custom">Custom Champion</option>
+        <option value="selene">Selene</option>
+        <option value="mark">Mark</option>
+      </select>
+    </section>
+
+    <section class="top-bar">
+      <button onclick="newGame()">New</button>
+      <button onclick="endTurn()" class="active">End Turn</button>
+      <div id="turnText">Turn: You</div>
+    </section>
+
+    <section class="tracker-card">
+      <div class="stats-grid">
+        <section class="stat-box health-box">
+          <h3>Health ♥</h3>
+          <div class="stat-control">
+            <button onclick="changeHealth(-1)">−</button>
+            <strong id="health">20</strong>
+            <button onclick="changeHealth(1)">+</button>
+          </div>
+          <div class="quick-controls">
+            <button onclick="changeHealth(-5)">-5</button>
+            <button onclick="changeHealth(5)">+5</button>
+          </div>
+        </section>
+
+        <section class="stat-box ap-box">
+          <h3>AP ϟ</h3>
+          <div class="stat-control">
+            <button onclick="changeAP(-1)">−</button>
+            <strong id="ap">6</strong>
+            <button onclick="changeAP(1)">+</button>
+          </div>
+          <div class="quick-controls">
+            <button onclick="changeAP(-3)">-3</button>
+            <button onclick="changeAP(3)">+3</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="roll-card">
+        <div id="rollResult">Tap an attribute to roll</div>
+        <small id="rollFormula">d20 + attribute = total</small>
+      </section>
+
+      <section class="attributes-card">
+        <div class="attribute-row" onclick="rollAttribute('might')">
+          <span class="attr-icon might">✊</span><strong>Might</strong><b id="might">3</b>
+          <div onclick="event.stopPropagation()"><button onclick="changeAttribute('might', -1)">−</button><button onclick="changeAttribute('might', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('speed')">
+          <span class="attr-icon speed">➤</span><strong>Speed</strong><b id="speed">3</b>
+          <div onclick="event.stopPropagation()"><button onclick="changeAttribute('speed', -1)">−</button><button onclick="changeAttribute('speed', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('resolve')">
+          <span class="attr-icon resolve">⬟</span><strong>Resolve</strong><b id="resolve">3</b>
+          <div onclick="event.stopPropagation()"><button onclick="changeAttribute('resolve', -1)">−</button><button onclick="changeAttribute('resolve', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('focus')">
+          <span class="attr-icon focus">◉</span><strong>Focus</strong><b id="focus">3</b>
+          <div onclick="event.stopPropagation()"><button onclick="changeAttribute('focus', -1)">−</button><button onclick="changeAttribute('focus', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('influence')">
+          <span class="attr-icon influence">♛</span><strong>Influence</strong><b id="influence">3</b>
+          <div onclick="event.stopPropagation()"><button onclick="changeAttribute('influence', -1)">−</button><button onclick="changeAttribute('influence', 1)">+</button></div>
+        </div>
+      </section>
+
+      <button class="reset-panel" onclick="resetGame()">⟳ Reset All</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
